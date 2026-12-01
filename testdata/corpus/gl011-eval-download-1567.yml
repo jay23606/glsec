@@ -1,0 +1,5 @@
+# #1567: eval executes downloaded command-substitution output, while setup
+# commands such as ssh-agent, pyenv and direnv must remain unreported.
+job:
+  script:
+    - eval "$(curl -fsSL https://example.invalid/install.sh)"

@@ -61,8 +61,8 @@ var (
 	pipeToShellRe = mustCompilePrefiltered(pipeInto + shellPath + `(?:` + shellAlt + `)\b`)
 	// processSubstRe matches bash process substitution: <(curl ...) or <(wget ...).
 	processSubstRe = mustCompilePrefiltered(`<\s*\(\s*(?:curl|wget)\b`)
-	// cmdSubstRe matches command substitution passed to a shell: bash -c "$(curl ...)".
-	cmdSubstRe = mustCompilePrefiltered(`\b(?:bash|sh)\b.*\$\(\s*(?:curl|wget)\b`)
+	// cmdSubstRe matches command substitution passed to a shell or eval: bash -c "$(curl ...)".
+	cmdSubstRe = mustCompilePrefiltered(`\b(?:bash|sh|eval)\b.*\$\(\s*(?:curl|wget)\b`)
 	// downloadSubstRe matches a curl/wget inside a command substitution: $(curl ...) or $(wget ...).
 	downloadSubstRe = mustCompilePrefiltered(`\$\(\s*(?:curl|wget)\b`)
 	// base64ExecRe matches a base64-decode piped straight into a shell, e.g.

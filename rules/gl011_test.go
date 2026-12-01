@@ -101,6 +101,25 @@ setup:
 	}
 }
 
+func TestGL011_EvalDownloadCommandSubstitution(t *testing.T) {
+	for _, tc := range []struct {
+		line string
+		want int
+	}{
+		{`eval "$(curl -fsSL https://example.com/install.sh)"`, 1},
+		{`eval $(curl -fsSL https://example.com/install.sh)`, 1},
+		{`eval "$(wget -qO- https://example.com/install.sh)"`, 1},
+		{`eval "$(ssh-agent -s)"`, 0},
+		{`eval "$(pyenv init -)"`, 0},
+		{`eval "$(direnv export bash)"`, 0},
+		{`VERSION=$(curl -fsS https://example.com/version)`, 0},
+	} {
+		if got := len(findings011Line(t, tc.line)); got != tc.want {
+			t.Errorf("%q: got %d findings, want %d", tc.line, got, tc.want)
+		}
+	}
+}
+
 func TestGL011_InlineBase64DecodeBash(t *testing.T) {
 	f := findings011(t, `
 setup:
